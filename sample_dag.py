@@ -16,7 +16,7 @@ def log_success():
 
 with DAG(
     dag_id="sample_dag",
-    start_date=pendulum.datetime(2026, 6, 25, tz="UTC"),
+    start_date=pendulum.datetime(2026, 7, 25, tz="UTC"),
     schedule=None,
     catchup=False,
 ) as dag:
