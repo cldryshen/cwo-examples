@@ -1,0 +1,33 @@
+"""
+Simple DAG running a job in the CDE env
+"""
+
+from __future__ import annotations
+
+import pendulum
+from airflow import DAG
+from airflow.operators.python import PythonOperator
+from cloudera.airflow.providers.operators.cde import CdeRunJobOperator
+
+
+def log_success():
+    print("Spark job completed successfully!")
+
+
+with DAG(
+    dag_id="sample_dag",
+    start_date=pendulum.datetime(2026, 7, 25, tz="UTC"),
+    schedule=None,
+    catchup=False,
+) as dag:
+    get_current_timestamp = PythonOperator(
+        task_id="success_operator",
+        python_callable=log_success,
+    )
+
+    success_operator = PythonOperator(
+        task_id="success_operator",
+        python_callable=log_success,
+    )
+
+    get_current_timestamp >> success_operator
