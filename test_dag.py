@@ -15,18 +15,18 @@ def log_success():
 
 
 with DAG(
-    dag_id="sample_dag",
+    dag_id="test_dag",
     start_date=pendulum.datetime(2026, 7, 25, tz="UTC"),
     schedule=None,
     catchup=False,
 ) as dag:
     get_current_timestamp = PythonOperator(
-        task_id="success_operator",
+        task_id="success_operator-1",
         python_callable=log_success,
     )
 
     success_operator = PythonOperator(
-        task_id="success_operator",
+        task_id="success_operator-2",
         python_callable=log_success,
     )
 
