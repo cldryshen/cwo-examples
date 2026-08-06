@@ -16,8 +16,8 @@ def log_success():
 
 with DAG(
     dag_id="sample_dag",
-    start_date=pendulum.datetime(2026, 7, 25, tz="UTC"),
-    schedule=None,
+    start_date=pendulum.datetime(2026, 8, 6, tz="UTC"),
+    schedule="30 * * * *",
     catchup=False,
 ) as dag:
     get_current_timestamp = CdeRunJobOperator(
