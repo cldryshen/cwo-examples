@@ -7,7 +7,7 @@ from cloudera.airflow.providers.operators.cde import CdeRunJobOperator
 default_args = {
     "owner": "cde-data-engineer",
     "depends_on_past": False,
-    "start_date": datetime(2026, 1, 1),
+    "start_date": datetime(2026, 8, 1),
     "email_on_failure": False,
     "email_on_retry": False,
     "retries": 1,
@@ -17,7 +17,7 @@ default_args = {
 
 # Simple Python success callback function
 def log_success():
-    print("Spark job completed successfully!")
+    print("Data ingestion and indexing completed successfully!")
 
 
 # Define the Airflow DAG
@@ -33,7 +33,9 @@ with DAG(
     # Task 1: Trigger CDE Ingestion Job
     trigger_ingestion_job = CdeRunJobOperator(
         task_id="run_ai_news_ingestion",
-        job_name="ai-news-ingestion-job",  # Must match your CDE job name
+        job_name="ragdemo_data_pipe_job",  # Must match your CDE job name,
+        connection_id="awc-cde",
+        wait=True,        
     )
 
     # Task 2: Python Success Task
