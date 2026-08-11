@@ -18,7 +18,7 @@ with DAG(
 ) as dag:
     trigger_ingestion_job = CdeRunJobOperator(
         task_id="run_ai_news_ingestion",
-        job_name="ai-news-ingestion-job",
+        job_name="ragdemo_data_pipe_job",
         connection_id="awc-cde",
         wait=True,
     )
